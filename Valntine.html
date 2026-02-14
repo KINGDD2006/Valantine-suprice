@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Special One ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff4e8a,#ff9a9e);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+.screen{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:90%;
+}
+
+button{
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.whiteBtn{
+    background:white;
+    color:#ff4e8a;
+}
+
+.redBtn{
+    background:#ff2e63;
+    color:white;
+    position:absolute;
+}
+
+.hidden{display:none;}
+
+#typing{
+    font-size:24px;
+    min-height:80px;
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-10vh);opacity:0;}
+}
+
+/* glow */
+.glow{
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{text-shadow:0 0 10px white;}
+    to{text-shadow:0 0 30px white;}
+}
+
+/* fade */
+.fade{
+    animation:fadein 2s forwards;
+}
+@keyframes fadein{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3a55a0b4a6.mp3">
+</audio>
+
+<!-- INTRO -->
+<div class="screen" id="intro">
+    <h1 class="glow">Hey Achimee ❤️</h1>
+    <p>I made something special just for you...</p>
+    <button class="whiteBtn" onclick="start()">Open It</button>
+</div>
+
+<!-- STORY -->
+<div class="screen hidden" id="story">
+    <div id="typing"></div>
+</div>
+
+<!-- OPTIONS -->
+<div class="screen hidden" id="options">
+    <h2>Before I ask you something...</h2>
+    <p>Open all three first 💌</p>
+
+    <button class="whiteBtn" onclick="showMessage(1)">How Much I Like You</button>
+    <button class="whiteBtn" onclick="showMessage(2)">What You Mean To Me</button>
+    <button class="whiteBtn" onclick="showMessage(3)">A Small Secret</button>
+
+    <div id="optionText" style="margin-top:20px;font-size:20px;min-height:60px;"></div>
+
+    <button class="whiteBtn hidden" id="nextBtn" onclick="goToQuestion()">Next ❤️</button>
+</div>
+
+<!-- QUESTION -->
+<div class="screen hidden" id="question">
+    <h1>Will You Be My Valentine? ❤️</h1>
+    <button class="whiteBtn" onclick="yes()">YES 💖</button>
+    <button class="redBtn" id="noBtn">NO 😢</button>
+</div>
+
+<!-- FINAL -->
+<div class="screen hidden" id="final">
+    <h1 class="glow fade">You Said YES ❤️</h1>
+    <h2 class="fade">You just made my heart the happiest.</h2>
+    <p class="fade" style="font-size:22px;">
+        "If I had to choose again,  
+        I would still choose you — every single time."
+    </p>
+    <button class="whiteBtn fade" onclick="ending()">One Last Thing</button>
+</div>
+
+<!-- ENDING -->
+<div class="screen hidden" id="ending">
+    <h1 class="glow">Forever Starts Today ❤️</h1>
+    <p style="font-size:22px;">
+        No matter what happens,  
+        I promise to always care for you,  
+        support you, and make you smile.
+    </p>
+    <button class="whiteBtn" onclick="location.reload()">Replay 💕</button>
+</div>
+
+<script>
+
+/* floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* START */
+function start(){
+document.getElementById("intro").classList.add("hidden");
+document.getElementById("story").classList.remove("hidden");
+document.getElementById("music").play();
+typeStory();
+}
+
+/* STORY */
+const storyText=[
+"The first time I saw you...",
+"I didn't know you would become this important to me.",
+"You made normal days feel magical.",
+"You became my favorite notification.",
+"And today... I want to ask you something special."
+];
+
+let i=0,j=0;
+
+function typeStory(){
+if(i<storyText.length){
+if(j<storyText[i].length){
+document.getElementById("typing").innerHTML+=storyText[i].charAt(j);
+j++;
+setTimeout(typeStory,40);
+}else{
+document.getElementById("typing").innerHTML+="<br>";
+i++; j=0;
+setTimeout(typeStory,700);
+}
+}else{
+setTimeout(()=>{
+document.getElementById("story").classList.add("hidden");
+document.getElementById("options").classList.remove("hidden");
+},1500);
+}
+}
+
+/* OPTIONS */
+let opened={1:false,2:false,3:false};
+
+function showMessage(num){
+const textBox=document.getElementById("optionText");
+
+if(num===1){
+textBox.innerHTML="I like you more than late night talks, more than my favorite food, and more than anything that makes me happy ❤️";
+opened[1]=true;
+}
+if(num===2){
+textBox.innerHTML="You are my peace in chaos, my smile in stress, and my favorite person to think about before I sleep ❤️";
+opened[2]=true;
+}
+if(num===3){
+textBox.innerHTML="My secret? Every time my phone lights up, I secretly hope it's you ❤️";
+opened[3]=true;
+}
+
+if(opened[1] && opened[2] && opened[3]){
+document.getElementById("nextBtn").classList.remove("hidden");
+}
+}
+
+function goToQuestion(){
+document.getElementById("options").classList.add("hidden");
+document.getElementById("question").classList.remove("hidden");
+}
+
+/* NO BUTTON ESCAPE */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-50);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+
+/* YES */
+function yes(){
+document.getElementById("question").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+heartExplosion();
+}
+
+/* HEART EXPLOSION */
+function heartExplosion(){
+for(let k=0;k<50;k++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.style.position="absolute";
+heart.style.left="50%";
+heart.style.top="50%";
+heart.style.fontSize="24px";
+document.body.appendChild(heart);
+
+let x=(Math.random()-0.5)*800;
+let y=(Math.random()-0.5)*800;
+
+heart.animate([
+{transform:"translate(0,0)",opacity:1},
+{transform:`translate(${x}px,${y}px)`,opacity:0}
+],{duration:1500});
+
+setTimeout(()=>heart.remove(),1500);
+}
+}
+
+function ending(){
+document.getElementById("final").classList.add("hidden");
+document.getElementById("ending").classList.remove("hidden");
+}
+
+</script>
+</body>
+</html>
